@@ -1261,7 +1261,7 @@ final class ErrorHandlerLibTest extends TestCase
      * PHP 8.5 attaches the fatal error's backtrace to error_get_last(). Without it, the only trace
      * available at shutdown is the library's own, which never reaches the fixture's function.
      */
-    #[\PHPUnit\Framework\Attributes\RequiresPhp('>= 8.5')]
+    #[\PHPUnit\Framework\Attributes\RequiresPhp('>= 8.5.0')]
     public function testShutdownFatalErrorUsesThePhp85FatalErrorBacktrace(): void
     {
         $output = $this->runFixture('nested-registration-fatal.php', ['fatal-inside-function']);
@@ -1454,7 +1454,7 @@ final class ErrorHandlerLibTest extends TestCase
      * PHP 8.5 clears the fatal-error backtrace as soon as the next diagnostic is raised, before any
      * error handler runs. The fatal itself is still reported, but without the frames that led to it.
      */
-    #[\PHPUnit\Framework\Attributes\RequiresPhp('>= 8.5')]
+    #[\PHPUnit\Framework\Attributes\RequiresPhp('>= 8.5.0')]
     public function testFatalErrorBacktraceIsLostWhenAnEarlierShutdownCallbackRaisesADiagnostic(): void
     {
         $output = $this->runFixture('nested-registration-fatal.php', ['host-shutdown-overwrites-last-error']);
